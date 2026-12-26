@@ -8,6 +8,7 @@ Classic chess for four. White, Red, Black and Blue share one cross-shaped 14×14
 
 - One to four people; bots take the other colours.
 - On one screen, or online with a personal link for each player. The links stay the same for the next games.
+- A practice game against bots lets you take moves back.
 - Everyone plays for themselves, clockwise, with the usual pieces, castling and en passant.
 - On iPhone and iPad: Safari, Share, Add to Home Screen. It updates itself, and games on one screen also work offline.
 
