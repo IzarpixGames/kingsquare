@@ -1,0 +1,9 @@
+{
+  "name": "kingsquare",
+  "private": true,
+  "scripts": {
+    "test": "node test/rules.js",
+    "dev": "npx wrangler dev",
+    "deploy": "npm test && npx wrangler deploy"
+  }
+}

@@ -4,7 +4,7 @@ self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
-  if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  if(e.request.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith('/api/'))return;
   const page=e.request.mode==='navigate',key=page?'./':u.origin+u.pathname;
   e.respondWith((async()=>{
     const c=await caches.open(C),old=await c.match(key);

@@ -1,14 +1,15 @@
-<img src="icons/logo.png" width="140" alt="Kingsquare: a chess king in four colours">
+<img src="public/icons/logo.png" width="140" alt="Kingsquare: a chess king in four colours">
 
 # Kingsquare
 
 Classic chess for four. White, Red, Black and Blue share one cross-shaped 14×14 board, and the last king standing wins.
 
-**[Play](https://izarpixgames.github.io/kingsquare/)** (the game is in Italian)
+**[Play](https://kingsquare.nicoferretti-2.workers.dev)** (the game is in Italian)
 
-- One to four people on the same screen; bots take the other colours.
+- One to four people; bots take the other colours.
+- On one screen, or online with a personal link for each player. The links stay the same for the next games.
 - Everyone plays for themselves, clockwise, with the usual pieces, castling and en passant.
-- On iPhone and iPad: Safari, Share, Add to Home Screen. It works offline and updates itself.
+- On iPhone and iPad: Safari, Share, Add to Home Screen. It updates itself, and games on one screen also work offline.
 
 ## What changes with four players
 
@@ -20,4 +21,12 @@ Classic chess for four. White, Red, Black and Blue share one cross-shaped 14×14
 
 ## Code
 
-Plain HTML, CSS and JavaScript in `index.html`, no build step. `node test/rules.js` checks the rules and plays a full game between bots.
+The game is a single page, `public/index.html`: plain HTML, CSS and JavaScript. Open it in a browser and it runs.
+
+Online games run on a small Cloudflare Worker, `server/index.js`, with one Durable Object per game. It checks every move with the same engine, copied from the page at build time.
+
+```
+npm test          # rules, then a full game between bots
+npm run dev       # local site and server
+npm run deploy    # tests, then publish to Cloudflare
+```

@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),A=require('assert');
-const h=fs.readFileSync(__dirname+'/../index.html','utf8');
+const h=fs.readFileSync(__dirname+'/../public/index.html','utf8');
 const src=h.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 vm.runInThisContext(src+';globalThis.E={at,home,newGame,legal,play,think,make,unmake,key,inCheck,attacked,count,clone,gen}');
 const {at,home,newGame,legal,play,think,make,unmake,key,inCheck,count,clone,gen}=E;
