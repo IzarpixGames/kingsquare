@@ -4,3 +4,5 @@ Kingsquare.app/
 server/motore.gen.js
 .wrangler/
 node_modules/
+CLAUDE.md
+prove/

@@ -1,5 +1,5 @@
 // Prima la rete, poi la copia salvata: con internet si apre sempre l'ultima versione, senza internet si gioca lo stesso.
-const C='kingsquare',FILES=['./','manifest.webmanifest','icons/180.png','icons/192.png','icons/512.png'];
+const C='kingsquare',FILES=['./','manifest.webmanifest','icons/180.png','icons/192.png','icons/512.png','img/light.jpg','img/dark.jpg','img/hero.jpg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
